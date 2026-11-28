@@ -145,6 +145,8 @@ section.block{padding-block:88px}
 .films{margin-top:72px;border-top:1px solid var(--line);padding-top:28px}
 .film-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
 @media (max-width:900px){.film-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.film-thumb{display:block;border-radius:16px;overflow:hidden}
+.film-thumb img{transition:transform .4s ease}.film-thumb:hover img{transform:scale(1.03)}
 .film img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;max-width:100%}
 .film div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
 .film b{font-size:20px}
@@ -272,7 +274,7 @@ footer a{text-decoration:none}
     <div class="wrap stack">
       <div>
         <p class="label">Sobre mí</p>
-        <p class="statement">En publicidad empecé en 2012 escribiéndole a David Droga. Desde entonces pasé por agencias, productoras y el Gobierno de la Ciudad, y cofundé mi propia consultora.</p>
+        <p class="statement">Empecé en publicidad en 2012 escribiéndole a David Droga. Desde entonces pasé por agencias, productoras y el Gobierno de la Ciudad, y cofundé mi propia consultora.</p>
       </div>
       <div>
         <p class="label muted">Qué hago</p>
@@ -292,7 +294,7 @@ footer a{text-decoration:none}
   <section class="block" id="trabajos" style="padding-top:0">
     <div class="wrap">
       <hr class="rule">
-      <p class="label" style="margin-top:40px">01 · Trabajos</p>
+      <p class="label" style="margin-top:40px">01 · Selección 2012–2024</p>
       <div class="sec-head" style="margin-top:12px">
         <h2 class="display">Trabajos<br>destacados</h2>
         <div class="filters" role="group" aria-label="Filtrar trabajos">
@@ -349,26 +351,26 @@ footer a{text-decoration:none}
         <article class="card" data-cat="cine">
           <a class="thumb" href="https://www.youtube.com/watch?v=XLb0bwQM5hk" target="_blank" rel="noopener"><img src="img/fic.jpg" alt="Afiche del FIC.UBA en el hall de la Facultad" loading="lazy"></a>
           <p class="label">FIC.UBA · Nakatomi · 2023</p>
-          <h3>1° Festival de Cine de la UBA</h3>
-          <p>Campaña en Meta Ads en los 40 años de democracia.</p>
+          <h3>Primer Festival de Cine de la UBA</h3>
+          <p>Campaña en Meta Ads a 40 años de la democracia.</p>
           <a class="more" href="https://www.youtube.com/watch?v=XLb0bwQM5hk" target="_blank" rel="noopener">Ver caso ↗</a>
         </article>
         <article class="card" data-cat="premios">
-          <a class="thumb" href="http://bit.ly/2p05rzl" target="_blank" rel="noopener"><img src="img/caminito.jpg" alt="Sitio DrogaGiveMe5.com" loading="lazy"></a>
+          <a class="thumb" href="https://vimeo.com/60488416" target="_blank" rel="noopener"><img src="img/caminito.jpg" alt="Sitio DrogaGiveMe5.com" loading="lazy"></a>
           <p class="label">Underground Ad School · 2012</p>
           <h3>Droga Give Me 5</h3>
           <p>Shortlist Cannes Lions · Oro Ads of the World · Plata Diente · Bronce El Ojo.</p>
-          <a class="more" href="http://bit.ly/2p05rzl" target="_blank" rel="noopener">Ver caso ↗</a>
+          <a class="more" href="https://vimeo.com/60488416" target="_blank" rel="noopener">Ver caso ↗</a>
         </article>
       </div>
 
       <div class="films card" data-cat="cine" style="display:block">
         <p class="label">Estrenos de cine y series · Nakatomi</p>
         <div class="film-row">
-          <div class="film"><img src="img/dry.jpg" alt="Dry Martina" loading="lazy"><div><b>Dry Martina</b><a href="https://www.youtube.com/watch?v=ORm3Ibxk7w4" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
-          <div class="film"><img src="img/boya.jpg" alt="La Boya" loading="lazy"><div><b>La Boya</b><a href="https://www.youtube.com/watch?v=nO8VsfinH3A" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
-          <div class="film"><img src="img/alicia.jpg" alt="Alicia" loading="lazy"><div><b>Alicia</b><a href="https://www.youtube.com/watch?v=RcQMJNJJcBk" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
-          <div class="film"><img src="img/pibxs.jpg" alt="Pibxs en acción" loading="lazy"><div><b>Pibxs en acción</b><a href="https://www.youtube.com/watch?v=-xXGQNdXg_c" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
+          <div class="film"><a class="film-thumb" href="https://www.youtube.com/watch?v=ORm3Ibxk7w4" target="_blank" rel="noopener" aria-label="Tráiler de Dry Martina"><img src="img/dry.jpg" alt="Dry Martina" loading="lazy"></a><div><b>Dry Martina</b><a href="https://www.youtube.com/watch?v=ORm3Ibxk7w4" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
+          <div class="film"><a class="film-thumb" href="https://www.youtube.com/watch?v=nO8VsfinH3A" target="_blank" rel="noopener" aria-label="Tráiler de La Boya"><img src="img/boya.jpg" alt="La Boya" loading="lazy"></a><div><b>La Boya</b><a href="https://www.youtube.com/watch?v=nO8VsfinH3A" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
+          <div class="film"><a class="film-thumb" href="https://www.youtube.com/watch?v=RcQMJNJJcBk" target="_blank" rel="noopener" aria-label="Tráiler de Alicia"><img src="img/alicia.jpg" alt="Alicia" loading="lazy"></a><div><b>Alicia</b><a href="https://www.youtube.com/watch?v=RcQMJNJJcBk" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
+          <div class="film"><a class="film-thumb" href="https://www.youtube.com/watch?v=-xXGQNdXg_c" target="_blank" rel="noopener" aria-label="Tráiler de Pibxs en acción"><img src="img/pibxs.jpg" alt="Pibxs en acción" loading="lazy"></a><div><b>Pibxs en acción</b><a href="https://www.youtube.com/watch?v=-xXGQNdXg_c" target="_blank" rel="noopener">Tráiler ↗</a></div></div>
         </div>
       </div>
     </div>
@@ -377,7 +379,7 @@ footer a{text-decoration:none}
   <section class="block" id="trayectoria" style="padding-top:0">
     <div class="wrap">
       <hr class="rule">
-      <p class="label" style="margin-top:40px">02 · Trayectoria</p>
+      <p class="label" style="margin-top:40px">02 · 2011 — hoy</p>
       <h2 class="display" style="font-size:clamp(48px,7.6vw,110px);margin-top:12px">Trayectoria</h2>
       <div class="tl-wrap">
         <table class="tl">
@@ -437,7 +439,7 @@ footer a{text-decoration:none}
       <div class="contacts">
         <div><p class="label muted">WhatsApp</p><a class="v" id="tel" href="https://wa.me/5491122695840?text=Hola%20Manu%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener">+54 9 11 2269 5840</a><button class="copy" type="button" data-copy="tel">Copiar</button></div>
         <div><p class="label muted">Email</p><a class="v" id="mail" href="mailto:hola@manueltorresgere.com">hola@manueltorresgere.com</a><button class="copy" type="button" data-copy="mail">Copiar</button></div>
-        <div><p class="label muted">Web</p><a class="v" href="https://nakatomiagency.com/" target="_blank" rel="noopener">nakatomiagency.com</a></div>
+        <div><p class="label muted">Nakatomi</p><a class="v" href="https://nakatomiagency.com/" target="_blank" rel="noopener">nakatomiagency.com</a></div>
         <div><p class="label muted">LinkedIn</p><a class="v" href="https://www.linkedin.com/in/manueltorresgere/" target="_blank" rel="noopener">in/manueltorresgere</a></div>
       </div>
     </div>
