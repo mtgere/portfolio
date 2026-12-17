@@ -63,6 +63,12 @@ button{font:inherit;color:inherit}
 #pelican img:first-child{animation:flap .5s steps(1,end) infinite reverse}
 @keyframes flap{0%{opacity:1}50%{opacity:0}}
 @keyframes fly{0%{left:-8%;top:14%}60%{left:105%;top:8%}100%{left:105%;top:8%}}
+#surfer{width:4%;aspect-ratio:26/23;left:22%;top:37.5%;opacity:0;animation:surf 38s linear 9s infinite}
+#surfer img{position:absolute;left:0;top:0;width:100%}
+#surfer img+img{animation:flap 1.4s steps(1,end) infinite}
+#surfer img:first-child{animation:flap 1.4s steps(1,end) infinite reverse}
+@keyframes surf{0%{left:22%;top:37.4%;opacity:0}3%{opacity:1}26%{left:10%;top:38.4%;opacity:1}29%,100%{left:8.8%;top:38.5%;opacity:0}}
+.stage.night #surfer{visibility:hidden}
 .stage.night .spr{filter:brightness(.45) saturate(.7)}.stage.night #pelican{opacity:0}
 .sign{position:absolute;left:80.5%;top:60%;width:15.5%}
 .stage.night .sign img{filter:brightness(.5) saturate(.7)}
@@ -84,6 +90,7 @@ button{font:inherit;color:inherit}
     <div id="warm"></div>
     <img id="lights" src="img/lights.png" alt="" style="opacity:0">
     <img id="outline" src="img/house-outline.png" alt="">
+    <div class="spr" id="surfer"><img src="img/surfer-a.png" alt=""><img src="img/surfer-b.png" alt=""></div>
     <img class="spr" id="boat" src="img/boat.png" alt="">
     <img class="spr" id="bus" src="img/bus.png" alt="">
     <div class="spr" id="pelican"><img src="img/pelican-a.png" alt=""><img src="img/pelican-b.png" alt=""></div>
