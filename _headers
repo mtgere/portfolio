@@ -1,0 +1,9 @@
+# Imágenes fijas por un año: si una imagen cambia, hay que cambiarle el nombre.
+/ecosistema/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/favicon.svg
+  Cache-Control: public, max-age=31536000, immutable

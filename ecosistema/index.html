@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ecosistema · Manuel Torres Gere</title>
 <meta name="description" content="Concón en pixel art: la casa de los veranos y los proyectos que construyo por mi cuenta. Nakatomi Agency, Merkén &amp; Paprika y Etxe.">
 <link rel="canonical" href="https://manueltorresgere.com/ecosistema/">
@@ -13,7 +13,13 @@
 <meta property="og:title" content="Ecosistema · Manuel Torres Gere">
 <meta property="og:description" content="Concón en pixel art y los proyectos que construyo por mi cuenta: Nakatomi Agency, Merkén &amp; Paprika y Etxe.">
 <meta property="og:image" content="https://manueltorresgere.com/ecosistema/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Casa Labarca en Concón, en pixel art: una casa amarilla de tejas rojas frente al mar">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ecosistema · Manuel Torres Gere">
+<meta name="twitter:description" content="Concón en pixel art y los proyectos que construyo por mi cuenta: Nakatomi Agency, Merkén &amp; Paprika y Etxe.">
+<meta name="twitter:image" content="https://manueltorresgere.com/ecosistema/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Inter:wght@400;600&family=Silkscreen&display=swap">
 <style>
@@ -32,7 +38,7 @@ button{font:inherit;color:inherit}
 <body>
 
 <style>
-.bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(12px,3vw,32px);pointer-events:none;z-index:5}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(16px,env(safe-area-inset-top,0px)) max(clamp(12px,3vw,32px),env(safe-area-inset-right,0px)) 16px max(clamp(12px,3vw,32px),env(safe-area-inset-left,0px));pointer-events:none;z-index:5}
 .bar>*{pointer-events:auto}
 .title{display:flex;gap:10px;align-items:baseline;padding:6px 16px;background:var(--ink);border-radius:4px;font:28px/1 var(--px);color:var(--cream)}
 .title b{color:var(--yel);font-weight:400}
@@ -98,6 +104,7 @@ button{font:inherit;color:inherit}
 .tip{position:absolute;right:0;top:100%;margin-top:8px;min-width:max-content;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:6px 10px;font:18px/1 var(--px);display:none}
 .tip.on{display:block}
 </style>
+<main>
 <div class="viewport" id="vp">
   <div class="stage" id="stage">
     <img class="sky" id="sky-day" src="img/sky-day.png" alt="">
@@ -121,10 +128,11 @@ button{font:inherit;color:inherit}
     <div class="pin" aria-hidden="true">▼ Casa Labarca</div>
   </div>
 </div>
+</main>
 
 
 <style>
-.card{position:fixed;z-index:6;left:clamp(12px,3vw,32px);top:76px;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);padding:20px 22px 12px;transform:translateX(-120%);transition:transform .35s steps(6,end)}
+.card{position:fixed;z-index:6;left:max(clamp(12px,3vw,32px),env(safe-area-inset-left,0px));top:76px;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);padding:20px 22px 12px;transform:translateX(-120%);transition:transform .35s steps(6,end)}
 .card.on{transform:none}
 .card .eyebrow{font:12px/1 var(--tiny);color:var(--brick);display:flex;justify-content:space-between;align-items:center}
 .close{width:44px;height:44px;margin:-12px -12px -12px 0;background:none;border:0;font:28px/1 var(--px);color:var(--ink);cursor:pointer}
@@ -136,12 +144,12 @@ button{font:inherit;color:inherit}
 .proj b{display:block;font:26px/1 var(--px);font-weight:400}
 .proj span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
 .proj em{display:block;font-style:normal;font-size:12px;color:var(--ink);margin:4px 0 2px}
-.proj mark{padding:1px 6px;border-radius:2px;font-weight:600;background:#cfe8b8;color:#1f4d1a}.proj mark.soon{background:var(--yel);color:var(--ink)}
+.proj mark{white-space:nowrap;padding:1px 6px;border-radius:2px;font-weight:600;background:#cfe8b8;color:#1f4d1a}.proj mark.soon{background:var(--yel);color:var(--ink)}
 .proj i{display:block;font:11px/1.6 var(--tiny);font-style:normal;color:var(--brick)}
 .proj .go{display:inline;font:600 22px/1 Inter,sans-serif;color:var(--ink);transition:transform .15s}
 .note{font:11px/1.4 var(--tiny);color:var(--muted);margin:8px 0 0}
 @media (min-width:701px) and (max-height:820px){.card{top:64px;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);padding:14px 18px 8px}.card h1{font-size:36px;margin:4px 0 6px}.card p{font-size:14px;line-height:1.4;margin-bottom:6px}.proj{padding:7px 2px;gap:12px;grid-template-columns:40px minmax(0,1fr) auto}.proj .ico{width:40px;height:40px}.proj b{font-size:22px}.proj span{font-size:12.5px;line-height:1.35}.proj em{margin:2px 0 0}}
-@media (max-width:700px){.card{left:8px;right:8px;width:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);transform:translateY(130%)}.card.on{transform:none}.card h1{font-size:44px}}
+@media (max-width:700px){.card{left:8px;right:8px;width:auto;top:auto;--gap:calc(68px + max(16px,env(safe-area-inset-top,0px)) + max(12px,env(safe-area-inset-bottom,0px)));bottom:max(12px,env(safe-area-inset-bottom,0px));max-height:calc(100vh - var(--gap));max-height:calc(100dvh - var(--gap));transform:translateY(130%)}.card.on{transform:none}.card h1{font-size:44px}}
 </style>
 <aside class="card" id="card" aria-label="Casa Labarca" role="dialog" inert aria-hidden="true">
   <div class="eyebrow"><span>Playa Amarilla · Concón</span><button class="close" id="close" type="button" aria-label="Cerrar">×</button></div>
@@ -151,7 +159,7 @@ button{font:inherit;color:inherit}
 </aside>
 
 <style>
-.foot{position:fixed;z-index:5;left:clamp(12px,3vw,32px);right:clamp(12px,3vw,32px);bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.foot{position:fixed;z-index:5;left:max(clamp(12px,3vw,32px),env(safe-area-inset-left,0px));right:max(clamp(12px,3vw,32px),env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 .foot>*{pointer-events:auto}
 .player{background:var(--ink);border:3px solid var(--cream);border-radius:4px;padding:10px 14px;display:none;gap:10px;flex-direction:column;width:min(360px,100%)}
 .player.on{display:flex}
@@ -162,7 +170,8 @@ button{font:inherit;color:inherit}
 .chip{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;padding:8px 12px;font:12px/1.2 var(--tiny);margin-left:auto}
 .hint{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);font:12px/1 var(--tiny);background:rgba(27,26,23,.85);padding:8px 12px;border-radius:4px;white-space:nowrap}
 .stage.open~.hint,.hint.gone{display:none}
-@media (max-width:700px){.chip{display:none}.hint{bottom:auto;top:76px}}
+@media (min-width:701px) and (max-width:1280px){.player{width:280px}}
+@media (max-width:700px){.chip{display:none}.hint{bottom:auto;top:calc(60px + max(16px,env(safe-area-inset-top,0px)))}}
 </style>
 <div class="foot">
   <div class="player" id="radio">
@@ -198,23 +207,24 @@ $('close').addEventListener('click',()=>open(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 
 // time of day
-const MODES=['dia','atardecer','noche'],LABEL={dia:'Día',atardecer:'Atardecer',noche:'Noche'};
-const chileTime=()=>{const f=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hour12:false});return f.format(new Date());};
+const MODES=['dia','atardecer','noche','auto'],LABEL={dia:'Día',atardecer:'Atardecer',noche:'Noche',auto:'Auto'},NOW={dia:'de día',atardecer:'atardecer',noche:'de noche'};
+const chileTime=()=>{const f=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});return f.format(new Date());};
 const auto=()=>{const h=+chileTime().slice(0,2);return h>=7&&h<19?'dia':h>=19&&h<21?'atardecer':'noche';};
-let mode=auto(),manual=false;
+let mode=auto(),pick='auto'; // mode: what the scene shows; pick: what the button says
 const need=(...ids)=>ids.forEach(id=>{const i=$(id);if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src;}});
+const next=()=>MODES[(MODES.indexOf(pick)+1)%4];
 const apply=m=>{mode=m;
  if(m==='noche')need('sky-night','scene-night','lights');else if(m==='atardecer')need('sky-sunset','lights');
  $('sky-day').style.opacity=m==='dia'?1:0;$('sky-sunset').style.opacity=m==='atardecer'?1:0;$('sky-night').style.opacity=m==='noche'?1:0;
  $('scene-night').style.opacity=m==='noche'?1:0;stage.classList.toggle('night',m==='noche');$('warm').style.opacity=m==='atardecer'?.28:0;
  $('lights').style.opacity=m==='noche'?1:m==='atardecer'?.55:0;
  document.documentElement.style.background=m==='noche'?'#0b1640':m==='atardecer'?'#5a2a7a':'#5be0f5';
- $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀ ')+LABEL[m];
- $('mode').setAttribute('aria-label',`${LABEL[m]}. Cambiar a ${LABEL[MODES[(MODES.indexOf(m)+1)%3]].toLowerCase()}`);
+ $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀ ')+LABEL[pick];
+ $('mode').setAttribute('aria-label',`${LABEL[pick]}${pick==='auto'?`, hora de Chile: ${NOW[m]}`:''}. Cambiar a ${LABEL[next()].toLowerCase()}`);
  tick();};
-const tick=()=>{$('clock').textContent=`En Concón son las ${chileTime()}`+(manual?'':` · ${mode==='dia'?'de día':mode==='atardecer'?'atardecer':'de noche'}`);};
-$('mode').addEventListener('click',()=>{manual=true;apply(MODES[(MODES.indexOf(mode)+1)%3]);});
-setInterval(()=>{if(!manual&&auto()!==mode)apply(auto());else tick();},30000);
+const tick=()=>{$('clock').textContent=`En Concón son las ${chileTime()}`+(pick==='auto'?` · ${NOW[mode]}`:'');};
+$('mode').addEventListener('click',()=>{pick=next();apply(pick==='auto'?auto():pick);});
+setInterval(()=>{if(pick==='auto'&&auto()!==mode)apply(auto());else tick();},30000);
 apply(mode);
 addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>need('sky-sunset','sky-night','scene-night','lights'),{timeout:4000}));
 
