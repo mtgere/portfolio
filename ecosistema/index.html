@@ -58,10 +58,10 @@ button{font:inherit;color:inherit}
 <style>
 .viewport{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .viewport::-webkit-scrollbar{display:none}
-.stage{position:relative;height:100vh;height:100dvh;width:max(100vw,calc(100vh*480/311));width:max(100vw,calc(100dvh*480/311))}
+.stage{position:relative;overflow:hidden;overflow:clip;height:100vh;height:100dvh;width:max(100vw,calc(100vh*480/311));width:max(100vw,calc(100dvh*480/311))}
 @media (min-aspect-ratio:480/311){.stage{width:100vw;height:calc(100vw*311/480);top:calc((100vh - 100vw*311/480)/2)}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.sky{transition:opacity 1.6s ease}
+.stage .sky{left:-1.5%;width:103%;transition:opacity 1.6s ease} /* wider than the scene: the drift never shows an edge */
 #sky-day{animation:drift 60s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-.6%)}to{transform:translateX(.6%)}}
 #scene-night{transition:opacity 1.6s ease}
@@ -113,9 +113,9 @@ button{font:inherit;color:inherit}
 <main>
 <div class="viewport" id="vp">
   <div class="stage" id="stage">
-    <img class="sky" id="sky-day" src="img/sky-day.png" alt="">
+    <img class="sky" id="sky-day" src="img/sky-day-v2.png" alt="">
     <img class="sky" id="sky-sunset" data-src="img/sky-sunset.png" alt="" style="opacity:0">
-    <img class="sky" id="sky-night" data-src="img/sky-night.png" alt="" style="opacity:0">
+    <img class="sky" id="sky-night" data-src="img/sky-night-v2.png" alt="" style="opacity:0">
     <img id="scene-day" src="img/scene-day.png" alt="Playa Amarilla en Concón: el mar, la playa con quitasoles, la costanera con palmeras y una casa amarilla de tejas rojas en el cerro">
     <img id="scene-night" data-src="img/scene-night.png" alt="" style="opacity:0">
     <div id="warm"></div>
@@ -170,15 +170,24 @@ button{font:inherit;color:inherit}
 .player.on{display:flex}
 .player b{font:24px/1 var(--px);font-weight:400;color:var(--cream)}
 .player small{font-size:12px;color:#b8b2a6}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phead .pxbtn{display:none;font-size:18px;padding:4px 10px;box-shadow:none}
 .player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:2px;background:#000}
 .player a{font-size:13px;color:var(--yel)}
 .chip{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;padding:8px 12px;font:12px/1.2 var(--tiny);margin-left:auto}
 @media (min-width:701px) and (max-width:1280px){.player{width:280px}}
+/* tablet: the player can shrink to a bar; the iframe stays loaded, so the music goes on */
+@media (min-width:701px) and (max-width:900px){.phead #radio-min,.player.min #radio-stop{display:inline-flex}
+.player.min{width:auto;padding:6px 8px 6px 14px}.player.min small,.player.min>a{display:none}
+.player.min #frame{position:absolute;width:1px;height:1px;overflow:hidden;visibility:hidden}}
 @media (max-width:700px){.chip{display:none}}
 </style>
 <div class="foot">
   <div class="player" id="radio">
-    <b>Nice Guys · Radio</b>
+    <div class="phead"><b>Nice Guys · Radio</b>
+      <button class="pxbtn" id="radio-stop" type="button">■ Detener</button>
+      <button class="pxbtn" id="radio-min" type="button">Minimizar</button>
+    </div>
     <small>Indie, surf rock y lofi pop, en vivo desde YouTube.</small>
     <div id="frame"></div>
     <a href="https://www.youtube.com/@NiceGuys/streams" target="_blank" rel="noopener">Escuchar en YouTube ↗</a>
@@ -197,16 +206,25 @@ document.getElementById('projects').innerHTML=P.map(([i,n,d,r,st,u])=>`<a class=
 const $=id=>document.getElementById(id);
 const stage=$('stage'),card=$('card'),house=$('house'),vp=$('vp');
 const mobile=matchMedia('(max-width:700px)');
-const open=v=>{const had=card.contains(document.activeElement);
+const BACK='eco-card'; // set when leaving through a project, so coming back reopens the card
+const open=(v,quiet)=>{const had=card.contains(document.activeElement);
  card.classList.toggle('on',v);stage.classList.toggle('open',v);house.setAttribute('aria-expanded',String(v));
  card.inert=!v;card.setAttribute('aria-hidden',String(!v));
- if(v){stage.classList.add('seen');if(mobile.matches)showRadio(false);$('close').focus({preventScroll:true});}
- else if(had)house.focus({preventScroll:true});};
-house.addEventListener('click',()=>open(!card.classList.contains('on')));
+ if(v){stage.classList.add('seen');if(mobile.matches)showRadio(false);if(!quiet)$('close').focus({preventScroll:true});}
+ else{if(had)house.focus({preventScroll:true});sessionStorage.removeItem(BACK);}};
+const isOpen=()=>card.classList.contains('on');
+house.addEventListener('click',()=>open(!isOpen()));
 house.addEventListener('mouseenter',()=>stage.classList.add('hover'));
 house.addEventListener('mouseleave',()=>stage.classList.remove('hover'));
 $('close').addEventListener('click',()=>open(false));
-addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){const lost=document.activeElement===document.body;open(false);if(lost)house.focus({preventScroll:true});}});
+// a click on the scene closes the card; the house and its sign toggle it on their own
+vp.addEventListener('mousedown',e=>{if(isOpen()&&!e.target.closest('button'))e.preventDefault();}); // keeps the focus in the card until the click
+vp.addEventListener('click',e=>{if(isOpen()&&!e.target.closest('.house'))open(false);});
+$('projects').addEventListener('click',e=>{if(e.target.closest('.proj')&&!(e.metaKey||e.ctrlKey||e.shiftKey))sessionStorage.setItem(BACK,'1');});
+addEventListener('pageshow',e=>{const back=e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+ const was=sessionStorage.getItem(BACK);sessionStorage.removeItem(BACK);
+ if(was&&back&&!isOpen()){card.style.transition='none';open(true,true);card.offsetWidth;card.style.transition='';}});
 
 // time of day
 const MODES=['dia','atardecer','noche','auto'],LABEL={dia:'Día',atardecer:'Atardecer',noche:'Noche',auto:'Auto'},NOW={dia:'de día',atardecer:'atardecer',noche:'de noche'};
@@ -220,7 +238,7 @@ const apply=m=>{mode=m;
  $('sky-day').style.opacity=m==='dia'?1:0;$('sky-sunset').style.opacity=m==='atardecer'?1:0;$('sky-night').style.opacity=m==='noche'?1:0;
  $('scene-night').style.opacity=m==='noche'?1:0;stage.classList.toggle('night',m==='noche');$('warm').style.opacity=m==='atardecer'?.28:0;
  $('lights').style.opacity=m==='noche'?1:m==='atardecer'?.55:0;
- document.documentElement.style.background=m==='noche'?'#0b1640':m==='atardecer'?'#5a2a7a':'#5be0f5';
+ document.documentElement.style.background=document.body.style.background=m==='noche'?'#0b1640':m==='atardecer'?'#5a2a7a':'#5be0f5';
  $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀ ')+LABEL[pick];
  $('mode').setAttribute('aria-label',`${LABEL[pick]}${pick==='auto'?`, hora de Chile: ${NOW[m]}`:''}. Cambiar a ${LABEL[next()].toLowerCase()}`);
  tick();};
@@ -232,10 +250,13 @@ addEventListener('load',()=>(window.requestIdleCallback||setTimeout)(()=>need('s
 
 // radio: loads the player only on click
 function showRadio(on){$('radio').classList.toggle('on',on);$('radio-btn').setAttribute('aria-expanded',String(on));}
+const shrink=v=>{$('radio').classList.toggle('min',v);$('radio-min').textContent=v?'▲':'Minimizar';v?$('radio-min').setAttribute('aria-label','Ampliar la radio'):$('radio-min').removeAttribute('aria-label');};
+$('radio-min').addEventListener('click',()=>shrink(!$('radio').classList.contains('min')));
+$('radio-stop').addEventListener('click',()=>{$('radio-btn').click();$('radio-btn').focus({preventScroll:true});});
 $('radio-btn').addEventListener('click',()=>{const on=!$('radio').classList.contains('on');showRadio(on);
  const fr=$('frame');if(on&&!fr.firstChild){fr.innerHTML='<iframe title="Nice Guys radio" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCMmt12UKW571UWtJAgWkWqg&autoplay=1"></iframe>';}
- if(on&&mobile.matches&&card.classList.contains('on'))open(false);
- if(!on)fr.innerHTML='';});
+ if(on&&mobile.matches&&isOpen())open(false);
+ if(!on){fr.innerHTML='';shrink(false);}});
 
 // distance sign
 const tip=$('tip');document.querySelectorAll('.arrow').forEach(a=>a.addEventListener('click',()=>{const same=tip.textContent===a.dataset.t&&tip.classList.contains('on');tip.textContent=a.dataset.t;tip.classList.toggle('on',!same);}));
