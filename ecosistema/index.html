@@ -68,9 +68,15 @@ button{font:inherit;color:inherit}
 #lights{transition:opacity .9s steps(4,end) .9s}
 #warm{position:absolute;inset:0;background:#ff8a4c;mix-blend-mode:multiply;opacity:0;transition:opacity 1.6s;pointer-events:none}
 #outline{opacity:0;transition:opacity .2s}
+.stage:not(.seen) #outline{animation:invite .8s steps(1,end) 1.2s 2}
+@keyframes invite{0%{opacity:1}60%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.stage:not(.seen) #outline{opacity:1}}
 .stage.hover #outline,.stage.open #outline,.stage:has(.house:focus-visible) #outline{opacity:1}
 .house{position:absolute;left:34%;top:45%;width:46%;height:51%;background:none;border:0;padding:0;cursor:pointer;border-radius:12px}
-.pin{position:absolute;left:59.7%;top:44%;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;padding:4px 12px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);font:22px/1 var(--px);white-space:nowrap;pointer-events:none;animation:bob 1.4s steps(2,end) infinite}
+.pin{position:absolute;left:55.9%;top:-2%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 14px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);font:22px/1 var(--px);white-space:nowrap;animation:bob 1.4s steps(2,end) infinite;transition:translate .08s,box-shadow .08s}
+.pin small{font:12px/1 var(--tiny)}
+.stage.hover .pin{translate:-1px -1px;box-shadow:4px 4px 0 var(--ink);animation-play-state:paused}
+.stage .pin:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
 .pin::after{content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:6px solid transparent;border-top:6px solid var(--ink)}
 @keyframes bob{50%{transform:translate(-50%,calc(-100% - 6px))}}
 .stage.open .pin{display:none}
@@ -124,8 +130,7 @@ button{font:inherit;color:inherit}
       <button class="arrow right" type="button" data-t="Buenos Aires: donde vivo hoy">Buenos Aires 1.228 km</button>
       <div class="tip" id="tip" role="status"></div>
     </div>
-    <button class="house" id="house" aria-label="Abrir Casa Labarca: tres proyectos" aria-expanded="false" aria-controls="card"></button>
-    <div class="pin" aria-hidden="true">▼ Casa Labarca</div>
+    <button class="house" id="house" aria-label="Casa Labarca. Entrá a mis proyectos" aria-expanded="false" aria-controls="card"><span class="pin" aria-hidden="true">Casa Labarca<small>Entrá a mis proyectos ▼</small></span></button>
   </div>
 </div>
 </main>
@@ -168,10 +173,8 @@ button{font:inherit;color:inherit}
 .player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:2px;background:#000}
 .player a{font-size:13px;color:var(--yel)}
 .chip{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;padding:8px 12px;font:12px/1.2 var(--tiny);margin-left:auto}
-.hint{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);font:12px/1 var(--tiny);background:rgba(27,26,23,.85);padding:8px 12px;border-radius:4px;white-space:nowrap}
-.stage.open~.hint,.hint.gone{display:none}
 @media (min-width:701px) and (max-width:1280px){.player{width:280px}}
-@media (max-width:700px){.chip{display:none}.hint{bottom:auto;top:calc(60px + max(16px,env(safe-area-inset-top,0px)))}}
+@media (max-width:700px){.chip{display:none}}
 </style>
 <div class="foot">
   <div class="player" id="radio">
@@ -182,7 +185,6 @@ button{font:inherit;color:inherit}
   </div>
   <div class="chip" id="clock">En Concón son las --:--</div>
 </div>
-<div class="hint" id="hint">Tocá la casa amarilla</div>
 
 <script>
 {
@@ -198,7 +200,7 @@ const mobile=matchMedia('(max-width:700px)');
 const open=v=>{const had=card.contains(document.activeElement);
  card.classList.toggle('on',v);stage.classList.toggle('open',v);house.setAttribute('aria-expanded',String(v));
  card.inert=!v;card.setAttribute('aria-hidden',String(!v));
- if(v){$('hint').classList.add('gone');if(mobile.matches)showRadio(false);$('close').focus({preventScroll:true});}
+ if(v){stage.classList.add('seen');if(mobile.matches)showRadio(false);$('close').focus({preventScroll:true});}
  else if(had)house.focus({preventScroll:true});};
 house.addEventListener('click',()=>open(!card.classList.contains('on')));
 house.addEventListener('mouseenter',()=>stage.classList.add('hover'));
