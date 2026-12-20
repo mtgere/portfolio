@@ -263,6 +263,20 @@ const tip=$('tip');document.querySelectorAll('.arrow').forEach(a=>a.addEventList
 // on narrow screens, center the house
 const center=()=>{vp.scrollLeft=stage.offsetWidth*.597-vp.clientWidth/2;};
 addEventListener('load',center);addEventListener('resize',center);
+// Tab into the scene: slide just enough to show the focused button, keeping the house sign in view when both fit
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let tabFrom=null; // scroll position when Tab was pressed, before the browser jumps
+addEventListener('keydown',e=>{tabFrom=e.key==='Tab'?vp.scrollLeft:null;},true);
+addEventListener('keyup',()=>{tabFrom=null;},true);
+vp.addEventListener('focusin',e=>{if(tabFrom===null)return;
+ const from=tabFrom,x=vp.scrollLeft,w=vp.clientWidth,gap=8;
+ const range=el=>{const b=el.getBoundingClientRect();return b.width?[b.right+x+gap-w,b.left+x-gap]:null;}; // scroll positions that show it whole
+ const both=(a,b)=>{const r=[Math.max(a[0],b[0]),Math.min(a[1],b[1])];return r[0]<=r[1]?r:null;};
+ const pin=range(house.firstElementChild);let to=range(e.target);
+ if(to[0]>to[1])to=pin||to; // the house is wider than the screen: its sign is enough
+ if(pin)to=both(to,pin)||to;
+ const left=Math.min(Math.max(from,to[0]),to[1]);
+ requestAnimationFrame(()=>{vp.scrollLeft=from;vp.scrollTo({left,behavior:still.matches?'instant':'smooth'});});});
 }
 </script>
 </body>
