@@ -103,16 +103,22 @@ button{font:inherit;color:inherit}
 @keyframes surf{0%{left:22%;top:37.4%;opacity:0}3%{opacity:1}26%{left:10%;top:38.4%;opacity:1}29%,100%{left:8.8%;top:38.5%;opacity:0}}
 .stage.night #surfer{visibility:hidden}
 .stage.night .spr{filter:brightness(.45) saturate(.7)}.stage.night #pelican{opacity:0}
-.sign{position:absolute;left:80.5%;top:60%;width:15.5%;container-type:inline-size}
+.sign{--foot:0px;position:absolute;left:80.5%;bottom:max(13%,calc(var(--foot) + 92px));width:max(16.3%,min(154px,18.5%));container-type:inline-size} /* its foot stays above the stamp */
+@media (min-aspect-ratio:480/311){.sign{--foot:calc((100vw*311/480 - 100vh)/2)}}
+@media (max-width:700px){.sign{bottom:13%}}
 .stage.night .sign img{filter:brightness(.5) saturate(.7)}
 .sign img{position:static!important;width:100%;height:auto;display:block}
-.arrow{position:absolute;left:9%;width:84%;background:none;border:0;padding:0;cursor:pointer;color:#5a2c12;font:clamp(10px,6.5cqw,15px)/1 var(--px);text-align:left;padding-left:5%;white-space:nowrap;overflow:hidden;min-height:24px}
-.arrow.up{top:31%;height:14%;width:78%;transform:rotate(-20deg);transform-origin:left center}
-.arrow.right{top:57%;height:14%;width:76%}
+.arrow{position:absolute;left:0;width:91.5%;height:19.5%;background:none;border:0;padding:0 5% 0 8%;cursor:pointer;color:#5a2c12;font:clamp(11px,9.1cqw,21px)/1 var(--px);text-align:center;white-space:nowrap}
+.arrow.a1{top:3.4%;transform:rotate(4.6deg)}
+.arrow.a2{top:23.4%;transform:rotate(1.1deg)}
+.arrow.a3,.arrow.a4{left:8.5%;padding:0 8% 0 5%}
+.arrow.a3{top:44.6%;transform:rotate(-4deg)}
+.arrow.a4{top:65.9%;transform:rotate(2.6deg)}
 .arrow:hover,.arrow:focus-visible{color:var(--brick)}
 .stage.night .arrow{color:#f6e7c8;text-shadow:1px 1px 0 #2a1608}.stage.night .arrow:hover,.stage.night .arrow:focus-visible{color:var(--yel)} /* light paint on the darkened wood */
-.tip{position:absolute;right:0;top:100%;margin-top:8px;min-width:max-content;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:6px 10px;font:18px/1 var(--px);display:none}
+.tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:8px;width:max-content;max-width:100%;text-align:center;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:8px 10px;font:20px/1.05 var(--px);display:none}
 .tip.on{display:block}
+@media (max-height:500px){.sign{bottom:calc(var(--foot) + 12px)}.tip{left:auto;right:0;transform:none;max-width:min(176px,100vw - 535px);margin-bottom:4px;padding:4px 8px;font-size:16px}} /* phones on their side: no stamp, so the sign sits lower */
 </style>
 <main>
 <div class="viewport" id="vp">
@@ -129,9 +135,11 @@ button{font:inherit;color:inherit}
     <img class="spr" id="boat" src="img/boat.png" alt="">
     <img class="spr" id="bus" src="img/bus.png" alt="">
     <div class="spr" id="pelican"><img src="img/pelican-a.png" alt=""><img src="img/pelican-b.png" alt=""></div>
-    <div class="sign" id="sign"><img src="img/sign.png" alt="">
-      <button class="arrow up" type="button" data-t="Barcelona: HelpMyCash y familia">Barcelona 11.177 km</button>
-      <button class="arrow right" type="button" data-t="Buenos Aires: donde vivo hoy">Buenos Aires 1.228 km</button>
+    <div class="sign" id="sign"><img src="img/sign-v2.png" alt="">
+      <button class="arrow a1" type="button" data-t="Mis primos, en las colinas de Buda">Budapest 12.673 km</button>
+      <button class="arrow a2" type="button" data-t="Mis cuñadas, sus parejas y mis sobrinos perrunos">Barcelona 11.177 km</button>
+      <button class="arrow a3" type="button" data-t="Donde vivo hoy">Buenos Aires 1.228 km</button>
+      <button class="arrow a4" type="button" data-t="Donde nací">Santiago 99 km</button>
       <div class="tip" id="tip" role="status"></div>
     </div>
     <button class="house" id="house" aria-label="Casa Labarca. Entrá a mis proyectos" aria-expanded="false" aria-controls="card"><span class="pin" aria-hidden="true">Casa Labarca<small>Entrá a mis proyectos ▼</small></span></button>
@@ -178,7 +186,8 @@ button{font:inherit;color:inherit}
 .phead .pxbtn{display:none;font-size:18px;padding:4px 10px;box-shadow:none}
 .player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:2px;background:#000}
 .player a{font-size:13px;color:var(--yel)}
-.chip{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;padding:8px 12px;font:12px/1.2 var(--tiny);margin-left:auto}
+.chip{background:rgba(27,26,23,.72);color:var(--cream);border:2px solid rgba(255,248,231,.85);border-radius:4px;padding:8px 14px;font:18px/1 var(--px);text-align:center;margin-left:auto}
+.chip b{display:block;font-size:26px;font-weight:400;margin-bottom:4px}
 @media (min-width:701px) and (max-width:1280px){.player{width:280px}}
 /* tablet: the player can shrink to a bar; the iframe stays loaded, so the music goes on */
 @media (min-width:701px) and (max-width:900px){.phead #radio-min,.player.min #radio-stop{display:inline-flex}
@@ -186,7 +195,7 @@ button{font:inherit;color:inherit}
 .player.min #frame{position:absolute;width:1px;height:1px;overflow:hidden;visibility:hidden}}
 @media (max-width:700px){.chip{display:none}}
 /* short screens (phones on their side): the player keeps to the title and the video, so it never covers the buttons above */
-@media (max-height:500px){.player{width:280px}.player small,.player>a,.player.on:not(.min)~.chip{display:none}.player iframe{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}}
+@media (max-height:500px){.player{width:280px}.chip,.player small,.player>a{display:none}.player iframe{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}}
 .swipe{position:fixed;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);padding:8px 12px;font:12px/1.2 var(--tiny);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s steps(3,end),visibility 0s .4s}
 .swipe.on{opacity:1;visibility:visible;transition:opacity .4s steps(3,end)}
 @media (min-width:701px){.swipe{display:none}}
@@ -201,7 +210,7 @@ button{font:inherit;color:inherit}
     <div id="frame"></div>
     <a href="https://www.youtube.com/@NiceGuys/streams" target="_blank" rel="noopener">Escuchar en YouTube ↗</a>
   </div>
-  <div class="chip" id="clock">En Concón son las --:--</div>
+  <div class="chip" id="clock" role="img" aria-label="Concón, Chile"><b>CONCÓN · <span id="hour">--:--</span></b>32,92° S; 71,53° O</div>
 </div>
 <div class="swipe" id="swipe" aria-hidden="true">‹ Deslizá para ver la playa ›</div>
 
@@ -252,7 +261,7 @@ const apply=m=>{mode=m;
  $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀ ')+LABEL[pick];
  $('mode').setAttribute('aria-label',`${LABEL[pick]}${pick==='auto'?`, hora de Chile: ${NOW[m]}`:''}. Cambiar a ${LABEL[next()].toLowerCase()}`);
  tick();};
-const tick=()=>{$('clock').textContent=`En Concón son las ${chileTime()}`+(pick==='auto'?` · ${NOW[mode]}`:'');};
+const tick=()=>{const t=chileTime();$('hour').textContent=t;$('clock').setAttribute('aria-label',`Concón, Chile. Son las ${t}`);};
 $('mode').addEventListener('click',()=>{pick=next();apply(pick==='auto'?auto():pick);});
 setInterval(()=>{if(pick==='auto'&&auto()!==mode)apply(auto());else tick();},30000);
 apply(mode);
