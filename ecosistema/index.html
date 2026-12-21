@@ -65,6 +65,9 @@ button{font:inherit;color:inherit}
 #sky-day{animation:drift 60s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-.6%)}to{transform:translateX(.6%)}}
 #scene-night{transition:opacity 1.6s ease}
+#scene-day,.sign img{transition:filter 1.6s}
+.stage.dusk #scene-day,.stage.dusk .spr,.stage.dusk .sign img{filter:var(--dusk)} /* low warm light: the scene follows the sunset sky */
+.stage{--dusk:brightness(.8) saturate(1.2) sepia(.3) hue-rotate(-10deg)}
 #lights{transition:opacity .9s steps(4,end) .9s}
 #warm{position:absolute;inset:0;background:#ff8a4c;mix-blend-mode:multiply;opacity:0;transition:opacity 1.6s;pointer-events:none}
 #outline{opacity:0;transition:opacity .2s}
@@ -147,7 +150,7 @@ button{font:inherit;color:inherit}
 .proj{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 4px;border-top:2px solid #d9cfb8;text-decoration:none;color:var(--ink)}
 .proj:hover .go{transform:translateX(4px)}
 .proj .ico{width:48px;height:48px;image-rendering:pixelated;position:static}
-.proj b{display:block;font:26px/1 var(--px);font-weight:400}
+.proj b{display:block;font:26px/1 var(--px);font-weight:400;color:var(--ink)}
 .proj span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
 .proj em{display:block;font-style:normal;font-size:12px;color:var(--ink);margin:4px 0 2px}
 .proj mark{white-space:nowrap;padding:1px 6px;border-radius:2px;font-weight:600;background:#cfe8b8;color:#1f4d1a}.proj mark.soon{background:var(--yel);color:var(--ink)}
@@ -241,7 +244,7 @@ const next=()=>MODES[(MODES.indexOf(pick)+1)%4];
 const apply=m=>{mode=m;
  if(m==='noche')need('sky-night','scene-night','lights');else if(m==='atardecer')need('sky-sunset','lights');
  $('sky-day').style.opacity=m==='dia'?1:0;$('sky-sunset').style.opacity=m==='atardecer'?1:0;$('sky-night').style.opacity=m==='noche'?1:0;
- $('scene-night').style.opacity=m==='noche'?1:0;stage.classList.toggle('night',m==='noche');$('warm').style.opacity=m==='atardecer'?.28:0;
+ $('scene-night').style.opacity=m==='noche'?1:0;stage.classList.toggle('night',m==='noche');stage.classList.toggle('dusk',m==='atardecer');$('warm').style.opacity=m==='atardecer'?.3:0;
  $('lights').style.opacity=m==='noche'?1:m==='atardecer'?.55:0;
  document.documentElement.style.background=document.body.style.background=m==='noche'?'#0b1640':m==='atardecer'?'#5a2a7a':'#5be0f5';
  $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀ ')+LABEL[pick];
