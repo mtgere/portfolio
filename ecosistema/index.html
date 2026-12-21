@@ -107,6 +107,7 @@ button{font:inherit;color:inherit}
 .arrow.up{top:31%;height:14%;width:78%;transform:rotate(-20deg);transform-origin:left center}
 .arrow.right{top:57%;height:14%;width:76%}
 .arrow:hover,.arrow:focus-visible{color:var(--brick)}
+.stage.night .arrow{color:#f6e7c8;text-shadow:1px 1px 0 #2a1608}.stage.night .arrow:hover,.stage.night .arrow:focus-visible{color:var(--yel)} /* light paint on the darkened wood */
 .tip{position:absolute;right:0;top:100%;margin-top:8px;min-width:max-content;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:6px 10px;font:18px/1 var(--px);display:none}
 .tip.on{display:block}
 </style>
@@ -139,9 +140,9 @@ button{font:inherit;color:inherit}
 <style>
 .card{position:fixed;z-index:6;left:max(clamp(12px,3vw,32px),env(safe-area-inset-left,0px));top:76px;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink);padding:20px 22px 12px;transform:translateX(-120%);transition:transform .35s steps(6,end)}
 .card.on{transform:none}
-.card .eyebrow{font:12px/1 var(--tiny);color:var(--brick);display:flex;justify-content:space-between;align-items:center}
+.card .eyebrow{font:12px/1 var(--tiny);color:var(--brick);display:flex;justify-content:space-between;align-items:center;position:sticky;top:-20px;z-index:1;margin:-20px -22px 0;padding:20px 22px 8px;background:var(--cream)} /* the close button stays in view while the card scrolls */
 .close{width:44px;height:44px;margin:-12px -12px -12px 0;background:none;border:0;font:28px/1 var(--px);color:var(--ink);cursor:pointer}
-.card h1{font:46px/.95 var(--px);font-weight:400;margin:8px 0 8px}
+.card h1{font:46px/.95 var(--px);font-weight:400;margin:0 0 8px}
 .card p{margin:0 0 10px;font-size:15px;line-height:1.45;color:#3a3733}
 .proj{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 4px;border-top:2px solid #d9cfb8;text-decoration:none;color:var(--ink)}
 .proj:hover .go{transform:translateX(4px)}
@@ -153,7 +154,7 @@ button{font:inherit;color:inherit}
 .proj i{display:block;font:11px/1.6 var(--tiny);font-style:normal;color:var(--brick)}
 .proj .go{display:inline;font:600 22px/1 Inter,sans-serif;color:var(--ink);transition:transform .15s}
 .note{font:11px/1.4 var(--tiny);color:var(--muted);margin:8px 0 0}
-@media (min-width:701px) and (max-height:820px){.card{top:64px;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);padding:14px 18px 8px}.card h1{font-size:36px;margin:4px 0 6px}.card p{font-size:14px;line-height:1.4;margin-bottom:6px}.proj{padding:7px 2px;gap:12px;grid-template-columns:40px minmax(0,1fr) auto}.proj .ico{width:40px;height:40px}.proj b{font-size:22px}.proj span{font-size:12.5px;line-height:1.35}.proj em{margin:2px 0 0}}
+@media (min-width:701px) and (max-height:820px){.card{top:64px;max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);padding:14px 18px 8px}.card .eyebrow{top:-14px;margin:-14px -18px 0;padding:14px 18px 4px}.card h1{font-size:36px;margin:0 0 6px}.card p{font-size:14px;line-height:1.4;margin-bottom:6px}.proj{padding:7px 2px;gap:12px;grid-template-columns:40px minmax(0,1fr) auto}.proj .ico{width:40px;height:40px}.proj b{font-size:22px}.proj span{font-size:12.5px;line-height:1.35}.proj em{margin:2px 0 0}}
 @media (max-width:700px){.card{left:8px;right:8px;width:auto;top:auto;--gap:calc(68px + max(16px,env(safe-area-inset-top,0px)) + max(12px,env(safe-area-inset-bottom,0px)));bottom:max(12px,env(safe-area-inset-bottom,0px));max-height:calc(100vh - var(--gap));max-height:calc(100dvh - var(--gap));transform:translateY(130%)}.card.on{transform:none}.card h1{font-size:44px}}
 </style>
 <aside class="card" id="card" aria-label="Casa Labarca" role="dialog" inert aria-hidden="true">
@@ -181,6 +182,9 @@ button{font:inherit;color:inherit}
 .player.min{width:auto;padding:6px 8px 6px 14px}.player.min small,.player.min>a{display:none}
 .player.min #frame{position:absolute;width:1px;height:1px;overflow:hidden;visibility:hidden}}
 @media (max-width:700px){.chip{display:none}}
+.swipe{position:fixed;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);padding:8px 12px;font:12px/1.2 var(--tiny);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s steps(3,end),visibility 0s .4s}
+.swipe.on{opacity:1;visibility:visible;transition:opacity .4s steps(3,end)}
+@media (min-width:701px){.swipe{display:none}}
 </style>
 <div class="foot">
   <div class="player" id="radio">
@@ -194,6 +198,7 @@ button{font:inherit;color:inherit}
   </div>
   <div class="chip" id="clock">En Concón son las --:--</div>
 </div>
+<div class="swipe" id="swipe" aria-hidden="true">‹ Deslizá para ver la playa ›</div>
 
 <script>
 {
@@ -263,6 +268,14 @@ const tip=$('tip');document.querySelectorAll('.arrow').forEach(a=>a.addEventList
 // on narrow screens, center the house
 const center=()=>{vp.scrollLeft=stage.offsetWidth*.597-vp.clientWidth/2;};
 addEventListener('load',center);addEventListener('resize',center);
+// on phones, say once per visit that the landscape slides; it leaves at the first swipe or after a few seconds
+const SWIPE='eco-swipe',swipe=$('swipe');
+const hideSwipe=()=>{swipe.classList.remove('on');sessionStorage.setItem(SWIPE,'1');};
+addEventListener('load',()=>{if(!mobile.matches||sessionStorage.getItem(SWIPE))return;
+ setTimeout(()=>{if(isOpen()||$('radio').classList.contains('on'))return;const at=vp.scrollLeft;swipe.classList.add('on');
+  const moved=()=>{if(Math.abs(vp.scrollLeft-at)>30){hideSwipe();vp.removeEventListener('scroll',moved);}};
+  vp.addEventListener('scroll',moved,{passive:true});setTimeout(hideSwipe,6000);},1200);});
+house.addEventListener('click',hideSwipe);$('radio-btn').addEventListener('click',hideSwipe);
 // Tab into the scene: slide just enough to show the focused button, keeping the house sign in view when both fit
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let tabFrom=null; // scroll position when Tab was pressed, before the browser jumps
