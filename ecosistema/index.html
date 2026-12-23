@@ -65,8 +65,8 @@ button{font:inherit;color:inherit}
 #sky-day{animation:drift 60s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateX(-.6%)}to{transform:translateX(.6%)}}
 #scene-night{transition:opacity 1.6s ease}
-#scene-day,.sign img{transition:filter 1.6s}
-.stage.dusk #scene-day,.stage.dusk .spr,.stage.dusk .sign img{filter:var(--dusk)} /* low warm light: the scene follows the sunset sky */
+#scene-day{transition:filter 1.6s}
+.stage.dusk #scene-day,.stage.dusk .spr{filter:var(--dusk)} /* low warm light: the scene follows the sunset sky */
 .stage{--dusk:brightness(.8) saturate(1.2) sepia(.3) hue-rotate(-10deg)}
 #lights{transition:opacity .9s steps(4,end) .9s}
 #warm{position:absolute;inset:0;background:#ff8a4c;mix-blend-mode:multiply;opacity:0;transition:opacity 1.6s;pointer-events:none}
@@ -103,22 +103,34 @@ button{font:inherit;color:inherit}
 @keyframes surf{0%{left:22%;top:37.4%;opacity:0}3%{opacity:1}26%{left:10%;top:38.4%;opacity:1}29%,100%{left:8.8%;top:38.5%;opacity:0}}
 .stage.night #surfer{visibility:hidden}
 .stage.night .spr{filter:brightness(.45) saturate(.7)}.stage.night #pelican{opacity:0}
-.sign{--foot:0px;position:absolute;left:80.5%;bottom:max(13%,calc(var(--foot) + 92px));width:max(16.3%,min(154px,18.5%));container-type:inline-size} /* its foot stays above the stamp */
+/* distance sign: a post and five boards, hung by their nail (positions from the pieces' anchors). --p is one pixel of the original pieces; the images are drawn at a third, so each of their pixels takes 3 */
+.sign{--foot:0px;--p:1px;position:absolute;z-index:1;right:12px;bottom:max(13%,calc(var(--foot) + 92px));width:calc(var(--p)*340);height:calc(var(--p)*256);pointer-events:none} /* its foot stays above the stamp */
 @media (min-aspect-ratio:480/311){.sign{--foot:calc((100vw*311/480 - 100vh)/2)}}
+@media (min-width:1800px){.sign{--p:1.33333px}}
 @media (max-width:700px){.sign{bottom:13%}}
-.stage.night .sign img{filter:brightness(.5) saturate(.7)}
-.sign img{position:static!important;width:100%;height:auto;display:block}
-.arrow{position:absolute;left:0;width:91.5%;height:19.5%;background:none;border:0;padding:0 5% 0 8%;cursor:pointer;color:#5a2c12;font:clamp(11px,9.1cqw,21px)/1 var(--px);text-align:center;white-space:nowrap}
-.arrow.a1{top:3.4%;transform:rotate(4.6deg)}
-.arrow.a2{top:23.4%;transform:rotate(1.1deg)}
-.arrow.a3,.arrow.a4{left:8.5%;padding:0 8% 0 5%}
-.arrow.a3{top:44.6%;transform:rotate(-4deg)}
-.arrow.a4{top:65.9%;transform:rotate(2.6deg)}
+.post,.post::after,.arrow i{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;transition:filter 1.6s}
+.post{left:calc(var(--p)*153);top:0;width:calc(var(--p)*33);height:calc(var(--p)*150);background-image:url(img/sign/poste.png);background-size:calc(var(--p)*33) calc(var(--p)*201)}
+.post::after{content:"";left:0;top:100%;width:100%;height:calc(var(--p)*105);background-image:inherit;background-size:inherit;background-position:0 100%} /* the same piece again: a longer post */
+.arrow{position:absolute;width:calc(var(--p)*186);height:calc(var(--p)*81);padding:0;border:0;background:none;color:#5a2c12;font:max(14px,calc(var(--p)*17))/1 var(--px);cursor:pointer;outline:none}
+.arrow i{inset:0;background-size:100% 100%}
+.arrow span{position:absolute;left:var(--cx);top:var(--cy);width:calc(var(--p)*160);height:calc(var(--p)*42);display:grid;place-items:center;transform:translate(-50%,-50%) rotate(var(--r));white-space:nowrap;pointer-events:auto}
+.a1{left:calc(var(--p)*156);top:calc(var(--p)*-30);--cx:calc(var(--p)*91);--cy:calc(var(--p)*40);--r:-12deg}.a1 i{background-image:url(img/sign/derecha-arriba.png)}
+.a2{left:calc(var(--p)*156);top:calc(var(--p)*12);--cx:calc(var(--p)*91);--cy:calc(var(--p)*45.5);--r:-8deg}.a2 i{background-image:url(img/sign/derecha-arriba-2.png)}
+.arrow.a3{left:calc(var(--p)*162);top:calc(var(--p)*93);--cx:calc(var(--p)*88);--cy:calc(var(--p)*20);--r:0deg;width:calc(var(--p)*180);height:calc(var(--p)*42)}.a3 i{background-image:url(img/sign/derecha.png)}
+.a4{left:calc(var(--p)*-3);top:calc(var(--p)*132);--cx:calc(var(--p)*95);--cy:calc(var(--p)*40);--r:-12deg}.a4 i{background-image:url(img/sign/izquierda-abajo.png)}
+.a5{left:calc(var(--p)*156);top:calc(var(--p)*174);--cx:calc(var(--p)*91);--cy:calc(var(--p)*40);--r:12deg}.a5 i{background-image:url(img/sign/derecha-abajo.png)}
+.stage.dusk .post,.stage.dusk .arrow i{filter:var(--dusk)}.stage.night .post,.stage.night .arrow i{filter:brightness(.5) saturate(.7)}
 .arrow:hover,.arrow:focus-visible{color:var(--brick)}
+.arrow:focus-visible span{outline:3px solid var(--yel);outline-offset:-1px}
 .stage.night .arrow{color:#f6e7c8;text-shadow:1px 1px 0 #2a1608}.stage.night .arrow:hover,.stage.night .arrow:focus-visible{color:var(--yel)} /* light paint on the darkened wood */
-.tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:8px;width:max-content;max-width:100%;text-align:center;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:8px 10px;font:20px/1.05 var(--px);display:none}
+.tip{position:absolute;right:0;bottom:100%;margin-bottom:calc(var(--p)*32);width:max-content;max-width:240px;text-align:center;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:8px 10px;font:20px/1.05 var(--px);display:none}
 .tip.on{display:block}
-@media (max-height:500px){.sign{bottom:calc(var(--foot) + 12px)}.tip{left:auto;right:0;transform:none;max-width:min(176px,100vw - 535px);margin-bottom:4px;padding:4px 8px;font-size:16px}} /* phones on their side: no stamp, so the sign sits lower */
+/* phones: no Patagonia, it would cover the house; Santiago moves up and the post is shorter */
+@media (max-width:700px),(max-height:500px){.a4{display:none}.a5{top:calc(var(--p)*132)}.sign{height:calc(var(--p)*216)}.post::after{height:calc(var(--p)*66)}}
+@media (max-height:600px){.tip{max-width:200px}}
+@media (max-height:600px) and (min-width:701px),(max-height:500px){.sign{--p:.66667px}} /* small scene: smaller sign, same 14px text */
+@media (max-height:500px){.sign{bottom:calc(var(--foot) + 12px)}.tip{max-width:176px;padding:4px 8px;font-size:16px}} /* phones on their side: no stamp, so the sign sits lower */
+@media (max-height:500px) and (max-width:740px){.sign{bottom:calc(var(--foot) - 8px)}.tip{max-width:min(160px,100vw - 525px);font-size:14px}}
 </style>
 <main>
 <div class="viewport" id="vp">
@@ -135,11 +147,12 @@ button{font:inherit;color:inherit}
     <img class="spr" id="boat" src="img/boat.png" alt="">
     <img class="spr" id="bus" src="img/bus.png" alt="">
     <div class="spr" id="pelican"><img src="img/pelican-a.png" alt=""><img src="img/pelican-b.png" alt=""></div>
-    <div class="sign" id="sign"><img src="img/sign-v2.png" alt="">
-      <button class="arrow a1" type="button" data-t="Mis primos, en las colinas de Buda">Budapest 12.673 km</button>
-      <button class="arrow a2" type="button" data-t="Mis cuñadas, sus parejas y mis sobrinos perrunos">Barcelona 11.177 km</button>
-      <button class="arrow a3" type="button" data-t="Donde vivo hoy">Buenos Aires 1.228 km</button>
-      <button class="arrow a4" type="button" data-t="Donde nací">Santiago 99 km</button>
+    <div class="sign" id="sign"><div class="post"></div>
+      <button class="arrow a1" type="button" data-t="Mis primos, en las colinas de Buda"><i></i><span>Budapest 12.673 km</span></button>
+      <button class="arrow a2" type="button" data-t="Mis cuñadas, sus parejas y mis sobrinos perrunos"><i></i><span>Barcelona 11.177 km</span></button>
+      <button class="arrow a3" type="button" data-t="Donde vivo hoy"><i></i><span>Buenos Aires 1.228 km</span></button>
+      <button class="arrow a4" type="button" data-t="El refugio de mi papá y la casa de Ro"><i></i><span>Patagonia ~900 km</span></button>
+      <button class="arrow a5" type="button" data-t="Donde nací. Siempre aterrizo en Plaza Ñuñoa, el barrio de mi mamá"><i></i><span>Santiago 99 km</span></button>
       <div class="tip" id="tip" role="status"></div>
     </div>
     <button class="house" id="house" aria-label="Casa Labarca. Entrá a mis proyectos" aria-expanded="false" aria-controls="card"><span class="pin" aria-hidden="true">Casa Labarca<small>Entrá a mis proyectos ▼</small></span></button>
@@ -279,6 +292,7 @@ $('radio-btn').addEventListener('click',()=>{const on=!$('radio').classList.cont
 
 // distance sign
 const tip=$('tip');document.querySelectorAll('.arrow').forEach(a=>a.addEventListener('click',()=>{const same=tip.textContent===a.dataset.t&&tip.classList.contains('on');tip.textContent=a.dataset.t;tip.classList.toggle('on',!same);}));
+addEventListener('keydown',e=>{if(e.key==='Escape')tip.classList.remove('on');});
 // on narrow screens, center the house
 const center=()=>{vp.scrollLeft=stage.offsetWidth*.597-vp.clientWidth/2;};
 addEventListener('load',center);addEventListener('resize',center);
