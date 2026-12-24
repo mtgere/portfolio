@@ -202,13 +202,20 @@ button{font:inherit;color:inherit}
 .chip{background:rgba(27,26,23,.72);color:var(--cream);border:2px solid rgba(255,248,231,.85);border-radius:4px;padding:8px 14px;font:18px/1 var(--px);text-align:center;margin-left:auto}
 .chip b{display:block;font-size:26px;font-weight:400;margin-bottom:4px}
 @media (min-width:701px) and (max-width:1280px){.player{width:280px}}
-/* tablet: the player can shrink to a bar; the iframe stays loaded, so the music goes on */
-@media (min-width:701px) and (max-width:900px){.phead #radio-min,.player.min #radio-stop{display:inline-flex}
-.player.min{width:auto;padding:6px 8px 6px 14px}.player.min small,.player.min>a{display:none}
-.player.min #frame{position:absolute;width:1px;height:1px;overflow:hidden;visibility:hidden}}
+/* minimized: YouTube asks for a visible video of at least 200x200, so it stays on screen, small, over the beach and away from the sign */
+.phead #radio-min,.player.min #radio-stop{display:inline-flex}
+.player.min{position:fixed;left:max(clamp(6px,3vw,32px),env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:auto;padding:0;gap:0}
+.player.min b,.player.min small,.player.min>a{display:none}
+.player.min .phead{padding:4px}.player.min .phead .pxbtn{border:0}
+.player.min iframe{display:block;width:200px;height:200px;aspect-ratio:auto}
+.card.on~.foot .player.min{left:auto;right:max(clamp(12px,3vw,32px),env(safe-area-inset-right,0px));bottom:100px} /* the card uses the left side */
 @media (max-width:700px){.chip{display:none}}
 /* short screens (phones on their side): the player keeps to the title and the video, so it never covers the buttons above */
-@media (max-height:500px){.player{width:280px}.chip,.player small,.player>a{display:none}.player iframe{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}}
+@media (max-height:500px){.player{width:280px}.chip,.player small,.player>a{display:none}.player iframe{max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px)}
+.player.min{width:auto;flex-direction:row;bottom:max(8px,env(safe-area-inset-bottom,0px))}.player.min .phead{flex-direction:column;justify-content:flex-start}.player.min iframe{max-height:none}.card.on~.foot .player.min{bottom:max(8px,env(safe-area-inset-bottom,0px))}}
+/* phones: docked to the left edge, so the sign (upright) and Casa Labarca (sideways) stay clear */
+@media (max-width:700px),(max-height:500px) and (max-width:740px){.player.min{left:env(safe-area-inset-left,0px);border-left:0;border-radius:0 4px 4px 0}}
+@media (max-height:500px) and (max-width:740px){.player.min .phead .pxbtn{font-size:16px;padding:4px 5px}}
 .swipe{position:fixed;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);padding:8px 12px;font:12px/1.2 var(--tiny);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s steps(3,end),visibility 0s .4s}
 .swipe.on{opacity:1;visibility:visible;transition:opacity .4s steps(3,end)}
 @media (min-width:701px){.swipe{display:none}}
@@ -271,7 +278,7 @@ const apply=m=>{mode=m;
  $('scene-night').style.opacity=m==='noche'?1:0;stage.classList.toggle('night',m==='noche');stage.classList.toggle('dusk',m==='atardecer');$('warm').style.opacity=m==='atardecer'?.3:0;
  $('lights').style.opacity=m==='noche'?1:m==='atardecer'?.55:0;
  document.documentElement.style.background=document.body.style.background=m==='noche'?'#0b1640':m==='atardecer'?'#5a2a7a':'#5be0f5';
- $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀ ')+LABEL[pick];
+ $('mode').textContent=(m==='noche'?'☾ ':m==='atardecer'?'◐ ':'☀\ufe0e ')+LABEL[pick];
  $('mode').setAttribute('aria-label',`${LABEL[pick]}${pick==='auto'?`, hora de Chile: ${NOW[m]}`:''}. Cambiar a ${LABEL[next()].toLowerCase()}`);
  tick();};
 const tick=()=>{const t=chileTime();$('hour').textContent=t;$('clock').setAttribute('aria-label',`Concón, Chile. Son las ${t}`);};
