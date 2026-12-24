@@ -59,7 +59,9 @@ button{font:inherit;color:inherit}
 .viewport{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .viewport::-webkit-scrollbar{display:none}
 .stage{position:relative;overflow:hidden;overflow:clip;height:100vh;height:100dvh;width:max(100vw,calc(100vh*480/311));width:max(100vw,calc(100dvh*480/311))}
-@media (min-aspect-ratio:480/311){.stage{width:100vw;height:calc(100vw*311/480);top:calc((100vh - 100vw*311/480)/2)}}
+@media (min-aspect-ratio:480/311){.stage{width:100vw;height:calc(100vw*311/480);top:calc((100vh - 100vw*311/480)/2);top:calc((100dvh - 100vw*311/480)/2)}}
+/* phones on their side: the scene is taller than the screen, so it also pans up and down; center() opens it on the house */
+@media (min-aspect-ratio:480/311) and (max-height:500px){.viewport{overflow-y:auto;overscroll-behavior:none}.stage{top:0}.title{display:none}}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;image-rendering:pixelated;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .stage .sky{left:-1.5%;width:103%;transition:opacity 1.6s ease} /* wider than the scene: the drift never shows an edge */
 #sky-day{animation:drift 60s ease-in-out infinite alternate}
@@ -78,6 +80,7 @@ button{font:inherit;color:inherit}
 .house{position:absolute;left:34%;top:45%;width:46%;height:51%;background:none;border:0;padding:0;cursor:pointer;border-radius:12px}
 .pin{position:absolute;left:55.9%;top:-2%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 14px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);font:22px/1 var(--px);white-space:nowrap;animation:bob 1.4s steps(2,end) infinite;transition:translate .08s,box-shadow .08s}
 .pin small{font:12px/1 var(--tiny)}
+@media (min-aspect-ratio:480/311) and (max-height:500px){.pin{top:9%;padding:5px 12px;gap:3px;font-size:20px}.pin small{font-size:10px}}
 .stage.hover .pin{translate:-1px -1px;box-shadow:4px 4px 0 var(--ink);animation-play-state:paused}
 .stage .pin:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
 .pin::after{content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:6px solid transparent;border-top:6px solid var(--ink)}
@@ -105,7 +108,8 @@ button{font:inherit;color:inherit}
 .stage.night .spr{filter:brightness(.45) saturate(.7)}.stage.night #pelican{opacity:0}
 /* distance sign: a post and five boards, hung by their nail (positions from the pieces' anchors). --p is one pixel of the original pieces; the images are drawn at a third, so each of their pixels takes 3 */
 .sign{--foot:0px;--p:1px;position:absolute;z-index:1;right:12px;bottom:max(13%,calc(var(--foot) + 92px));width:calc(var(--p)*340);height:calc(var(--p)*256);pointer-events:none} /* its foot stays above the stamp */
-@media (min-aspect-ratio:480/311){.sign{--foot:calc((100vw*311/480 - 100vh)/2)}}
+@media (min-aspect-ratio:480/311){.sign{--foot:calc((100vw*311/480 - 100vh)/2);--foot:calc((100vw*311/480 - 100dvh)/2)}}
+@media (min-aspect-ratio:480/311) and (max-height:500px){.sign{--foot:max(0px,calc(35.42vw + 98px - 100vh));--foot:max(0px,calc(35.42vw + 98px - 100dvh))}} /* what center() leaves below the screen */
 @media (min-width:1800px){.sign{--p:1.33333px}}
 @media (max-width:700px){.sign{bottom:13%}}
 .post,.post::after,.arrow i{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;transition:filter 1.6s}
@@ -130,7 +134,7 @@ button{font:inherit;color:inherit}
 @media (max-height:600px){.tip{max-width:200px}}
 @media (max-height:600px) and (min-width:701px),(max-height:500px){.sign{--p:.66667px}} /* small scene: smaller sign, same 14px text */
 @media (max-height:500px){.sign{bottom:calc(var(--foot) + 12px)}.tip{max-width:176px;padding:4px 8px;font-size:16px}} /* phones on their side: no stamp, so the sign sits lower */
-@media (max-height:500px) and (max-width:740px){.sign{bottom:calc(var(--foot) - 8px)}.tip{max-width:min(160px,100vw - 525px);font-size:14px}}
+@media (max-height:500px) and (max-width:740px){.sign{bottom:calc(var(--foot) + 4px)}.tip{max-width:min(160px,100vw - 525px);font-size:14px}}
 </style>
 <main>
 <div class="viewport" id="vp">
@@ -298,8 +302,9 @@ $('radio-btn').addEventListener('click',()=>{const on=!$('radio').classList.cont
 const tip=$('tip');document.querySelectorAll('.arrow').forEach(a=>a.addEventListener('click',()=>{const same=tip.textContent===a.dataset.t&&tip.classList.contains('on');tip.textContent=a.dataset.t;tip.classList.toggle('on',!same);}));
 addEventListener('keydown',e=>{if(e.key==='Escape')tip.classList.remove('on');});
 // on narrow screens, center the house
-const center=()=>{vp.scrollLeft=stage.offsetWidth*.597-vp.clientWidth/2;};
-addEventListener('load',center);addEventListener('resize',center);
+const sideways=matchMedia('(min-aspect-ratio:480/311) and (max-height:500px)');
+const center=()=>{vp.scrollLeft=stage.offsetWidth*.597-vp.clientWidth/2;vp.scrollTop=sideways.matches?stage.offsetHeight*.4534-98:0;}; // sideways, the roof starts just below the buttons
+center();addEventListener('load',center);addEventListener('resize',center);
 // on phones, say once per visit that the landscape slides; it leaves at the first swipe or after a few seconds
 const SWIPE='eco-swipe',swipe=$('swipe');
 const hideSwipe=()=>{swipe.classList.remove('on');sessionStorage.setItem(SWIPE,'1');};
