@@ -219,7 +219,8 @@ button{font:inherit;color:inherit}
 .player.min{width:auto}.card:not(.on)~.foot:has(.player.min){justify-content:flex-start}} /* over the beach, away from the sign */
 .swipe{position:fixed;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:4px;box-shadow:3px 3px 0 var(--ink);padding:8px 12px;font:12px/1.2 var(--tiny);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s steps(3,end),visibility 0s .4s}
 .swipe.on{opacity:1;visibility:visible;transition:opacity .4s steps(3,end)}
-@media (min-width:701px){.swipe{display:none}}
+@media (min-width:701px) and (min-height:501px){.swipe{display:none}}
+@media (min-aspect-ratio:480/311) and (max-height:500px){.swipe{left:max(clamp(12px,3vw,32px),env(safe-area-inset-left,0px));transform:none}} /* over the beach, clear of the door */
 </style>
 <div class="foot">
   <div class="player" id="radio">
@@ -305,13 +306,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape')tip.classList.remove('on');})
 const sideways=matchMedia('(min-aspect-ratio:480/311) and (max-height:500px)');
 const center=()=>{vp.scrollLeft=stage.offsetWidth*.597-vp.clientWidth/2;vp.scrollTop=sideways.matches?stage.offsetHeight*.4534-98:0;}; // sideways, the roof starts just below the buttons
 center();addEventListener('load',center);addEventListener('resize',center);
-// on phones, say once per visit that the landscape slides; it leaves at the first swipe or after a few seconds
-const SWIPE='eco-swipe',swipe=$('swipe');
-const hideSwipe=()=>{swipe.classList.remove('on');sessionStorage.setItem(SWIPE,'1');};
-addEventListener('load',()=>{if(!mobile.matches||sessionStorage.getItem(SWIPE))return;
- setTimeout(()=>{if(isOpen()||$('radio').classList.contains('on'))return;const at=vp.scrollLeft;swipe.classList.add('on');
-  const moved=()=>{if(Math.abs(vp.scrollLeft-at)>30){hideSwipe();vp.removeEventListener('scroll',moved);}};
-  vp.addEventListener('scroll',moved,{passive:true});setTimeout(hideSwipe,6000);},1200);});
+// on phones, say once per visit (upright and sideways apart) that the landscape slides; it leaves at the first swipe or after a few seconds
+const swipe=$('swipe'),swipeKey=()=>sideways.matches?'eco-swipe-v':'eco-swipe';
+let swipeTimer;
+const hideSwipe=()=>{clearTimeout(swipeTimer);swipe.classList.remove('on');sessionStorage.setItem(swipeKey(),'1');};
+const showSwipe=()=>{clearTimeout(swipeTimer);swipe.classList.remove('on');if(!(mobile.matches||sideways.matches)||sessionStorage.getItem(swipeKey()))return;
+ swipeTimer=setTimeout(()=>{if(isOpen()||$('radio').classList.contains('on'))return;const x=vp.scrollLeft,y=vp.scrollTop;
+  swipe.textContent=sideways.matches?(y>30?'▲ ':'')+'Deslizá para explorar'+(vp.scrollHeight-vp.clientHeight-y>30?' ▼':''):'‹ Deslizá para explorar ›';swipe.classList.add('on');
+  const moved=()=>{if(!swipe.classList.contains('on'))vp.removeEventListener('scroll',moved);else if(Math.abs(vp.scrollLeft-x)>30||Math.abs(vp.scrollTop-y)>30){hideSwipe();vp.removeEventListener('scroll',moved);}};
+  vp.addEventListener('scroll',moved,{passive:true});swipeTimer=setTimeout(hideSwipe,6000);},1200);};
+addEventListener('load',showSwipe);sideways.addEventListener('change',showSwipe);
 house.addEventListener('click',hideSwipe);$('radio-btn').addEventListener('click',hideSwipe);
 // Tab into the scene: slide just enough to show the focused button, keeping the house sign in view when both fit
 const still=matchMedia('(prefers-reduced-motion:reduce)');
