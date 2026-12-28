@@ -208,9 +208,13 @@ section.block{padding-block:88px}
 /* AWARDS */
 .awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
 .award{background:var(--surface);border-radius:20px;padding:26px 26px 24px;min-width:0}
+.award .ico{display:flex;align-items:flex-end;height:48px;margin-bottom:18px;color:#cfc8bb;--cut:var(--surface)}
+.award .ico svg{display:block;height:48px;width:auto}
+.award .ico-aotw svg{height:26px}
 .award b{display:block;font-size:30px;color:var(--accent);letter-spacing:-.02em}
 .award strong{display:block;font-size:19px;margin-top:8px}
 .award span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.awards + .more{display:inline-block;margin-top:24px}
 @media (max-width:900px){.awards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* CONTACT */
@@ -371,7 +375,7 @@ footer a{text-decoration:none}
           <a class="thumb" href="https://vimeo.com/60488416" target="_blank" rel="noopener"><img src="img/caminito.jpg" alt="Sitio DrogaGiveMe5.com" loading="lazy"></a>
           <p class="label">Underground Ad School · 2012</p>
           <h3>Droga Give Me 5</h3>
-          <p>Shortlist Cannes Lions · Oro Ads of the World · Plata Diente · Bronce El Ojo.</p>
+          <p>Shortlist Cannes Lions · Oro Ads of the World · Plata El Diente · Bronce El Ojo.</p>
           <div class="meta"><span class="role">Proyecto final · Posgrado en Creatividad Digital</span><a class="more" href="https://vimeo.com/60488416" target="_blank" rel="noopener">Ver caso · Vimeo ↗</a></div>
         </article>
       </div>
@@ -407,7 +411,7 @@ footer a{text-decoration:none}
             <tr><td class="yr">2014</td><td class="co">UV Latam</td><td class="ro">Copywriter</td><td class="no"></td></tr>
             <tr><td class="yr">2013</td><td class="co">Dentsu<small>(ex Global Mind)</small></td><td class="ro">Community Manager → Content Manager</td><td class="no"></td></tr>
             <tr><td class="yr">2013</td><td class="co">RAPP Argentina<small>(Grupo Omnicom)</small></td><td class="ro">Ejecutivo de Cuentas</td><td class="no"></td></tr>
-            <tr><td class="yr">2012</td><td class="co">Droga Give Me 5</td><td class="ro">Underground Ad School</td><td class="no">Shortlist Cannes Lions · El Ojo · Diente</td></tr>
+            <tr><td class="yr">2012</td><td class="co">Droga Give Me 5</td><td class="ro">Underground Ad School</td><td class="no">Shortlist Cannes Lions · Oro Ads of the World · El Diente · El Ojo</td></tr>
             <tr><td class="yr">2011</td><td class="co">América Solidaria</td><td class="ro">Práctica · Alianzas y comunicación</td><td class="no">Universidad Diego Portales · Santiago de Chile</td></tr>
           </tbody>
         </table>
@@ -438,11 +442,12 @@ footer a{text-decoration:none}
     <div class="wrap">
       <p class="label">04 · Reconocimientos · Droga Give Me 5</p>
       <div class="awards">
-        <div class="award"><b>Shortlist</b><strong>Cannes Lions 2013</strong><span>Direct Lions</span></div>
-        <div class="award"><b>Oro</b><strong>Ads of the World</strong><span>Best Online, 2013</span></div>
-        <div class="award"><b>Plata</b><strong>Diente 13</strong><span>Categoría Sitio Web</span></div>
-        <div class="award"><b>Bronce</b><strong>El Ojo de Iberoamérica</strong><span>Sitios Web</span></div>
+        <div class="award"><div class="ico" aria-hidden="true"><svg viewBox="18.6 18 175.4 186.3"><g transform="translate(-228)" fill="currentColor"><path d="M296 105Q282 93 280 72L289 47Q289 34 304 32L318 27Q327 17 338 22Q362 15 377 32Q402 33 404 60L418 85Q420 98 407 107L420 110Q381 114 343 142L291 180L272 188L286 187L270 194Q287 200 297 192Q318 171 345 167C372 163 364 129 414 146C375 140 383 174 350 177Q318 180 297 200Q285 205 252 199Q244 196 255 180Q258 174 270 177Q283 180 296 170L351 126Q318 134 306 148Q309 135 327 128L307 133Q312 121 324 117L310 107L311 82L306 67Q312 64 318 44Q326 31 344 44L342 60L355 64V84Q346 96 325 103L313 101L324 96L316 86L312 65L305 94L306 122Q295 113 296 105Z"/><path fill="var(--cut,#1d1c1a)" d="M294 99L284 72L309 38L289 73ZM301 111L300 76L313 42Q320 24 346 40Q351 43 344 56L345 42Q320 25 315 46L303 77ZM341 25Q390 26 355 54L345 58Q391 34 341 25ZM377 33Q409 55 356 62L345 61Q405 57 377 33ZM381 65Q410 82 390 106Q401 87 381 65ZM369 76Q384 93 363 115Q373 94 369 76ZM361 88Q362 101 347 104ZM312 67L325 47Q337 41 340 59L352 65L352 82L327 101L311 102L315 89ZM320 107L329 104L340 106L330 113ZM253 194L261 183L258 191ZM261 197L267 190L275 188Z"/><path d="M318 81Q333 76 345 62L328 97L326 84L321 95ZM311 71L314 85L310 99L308 84Z"/></g></svg></div><b>Shortlist</b><strong>Cannes Lions</strong><span>Direct · jun.&nbsp;2013</span></div>
+        <div class="award"><div class="ico ico-aotw" aria-hidden="true"><svg viewBox="5 23.9 212 60.2"><g fill="currentColor"><path fill-rule="evenodd" d="M7 78L26 30H40L59 78H46L43 70H22L19 78ZM26 60H39L32.5 42ZM111 30H159L167 62L176 30H185L194 62L203 30H215L201 78H189L180.5 49L173 78H161L149 39H136V78H125V39H111Z"/><path d="M56 56A28 28 0 0 1 86 26Q93 38 92 60Q69 62 56 56ZM90 27A28 28 0 0 1 112 56Q106 59 96 60Q97 41 90 27ZM57 60Q72 66 92 64Q91 75 87 82A28 28 0 0 1 57 60ZM96 64L111 60Q107 76 91 81Q95 73 96 64Z"/></g></svg></div><b>Oro</b><strong>Ads of the World</strong><span>Best Online · feb.&nbsp;2013</span></div>
+        <div class="award"><div class="ico" aria-hidden="true"><svg viewBox="70 19.5 104 161"><path fill="currentColor" stroke="none" stroke-width="1.5" fill-rule="evenodd" d="M81 70Q78 63 84 52L98 27C106 19 140 20 148 28L163 61Q166 68 161 75L159 96L172 148Q157 158 154 173C142 181 99 180 87 172Q84 155 72 147L86 96L84 75ZM125 116H139V105A7 7 0 0 0 125 105Z"/><path fill="var(--cut,#1d1c1a)" opacity=".23" d="M81 69Q117 81 163 68L159 95L150 80L92 80L86 96ZM72 147Q118 160 172 148L157 163Q122 172 85 163Z"/><path fill="var(--cut,#1d1c1a)" opacity=".36" d="M86 62L101 29L114 26L104 65ZM89 99L98 85L91 145L79 144Z"/></svg></div><b>Plata</b><strong>El Diente</strong><span>Sitios web · nov.&nbsp;2013</span></div>
+        <div class="award"><div class="ico" aria-hidden="true"><svg viewBox="76 10 67 175.5"><g transform="translate(-456)" fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M534 39Q550 17 578 12Q595 37 597 67Q580 77 579 91L576 141L587 151L590 182Q568 185 546 182L549 151L560 141Q545 97 551 81Q553 66 534 39ZM562 37C550 45 565 66 578 58C590 50 574 28 562 37ZM551 40L555 40L560 32L558 29ZM549 43L548 51L552 52L553 44ZM549 55L554 63L558 60L554 54ZM557 65L566 70L567 65L560 62ZM570 66L570 70L581 68L579 63ZM582 62L584 66L589 59L587 56Z"/><path fill="var(--cut,#1d1c1a)" opacity=".25" d="M550 151Q570 156 587 151L576 141H560ZM551 82L568 90L560 139Z"/></g></svg></div><b>Bronce</b><strong>El Ojo de Iberoamérica</strong><span>Sitios web · nov.&nbsp;2013</span></div>
       </div>
+      <a class="more" href="https://vimeo.com/60488416" target="_blank" rel="noopener">Ver caso · Vimeo ↗</a>
     </div>
   </section>
 
