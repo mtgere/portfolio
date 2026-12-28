@@ -112,6 +112,7 @@ button{font:inherit;color:inherit}
 @media (min-aspect-ratio:480/311) and (max-height:500px){.sign{--foot:max(0px,calc(35.42vw + 98px - 100vh));--foot:max(0px,calc(35.42vw + 98px - 100dvh))}} /* what center() leaves below the screen */
 @media (min-width:1800px){.sign{--p:1.33333px}}
 @media (max-width:700px){.sign{bottom:13%}}
+@media (min-width:701px) and (min-height:501px){.sign{right:5px;bottom:max(22%,calc(var(--foot) + 92px))}} /* no board enters the outline of the house */
 .post,.post::after,.arrow i{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;transition:filter 1.6s}
 .post{left:calc(var(--p)*153);top:0;width:calc(var(--p)*33);height:calc(var(--p)*150);background-image:url(img/sign/poste.png);background-size:calc(var(--p)*33) calc(var(--p)*201)}
 .post::after{content:"";left:0;top:100%;width:100%;height:calc(var(--p)*105);background-image:inherit;background-size:inherit;background-position:0 100%} /* the same piece again: a longer post */
@@ -121,7 +122,7 @@ button{font:inherit;color:inherit}
 .a1{left:calc(var(--p)*156);top:calc(var(--p)*-30);--cx:calc(var(--p)*91);--cy:calc(var(--p)*40);--r:-12deg}.a1 i{background-image:url(img/sign/derecha-arriba.png)}
 .a2{left:calc(var(--p)*156);top:calc(var(--p)*12);--cx:calc(var(--p)*91);--cy:calc(var(--p)*45.5);--r:-8deg}.a2 i{background-image:url(img/sign/derecha-arriba-2.png)}
 .arrow.a3{left:calc(var(--p)*162);top:calc(var(--p)*93);--cx:calc(var(--p)*88);--cy:calc(var(--p)*20);--r:0deg;width:calc(var(--p)*180);height:calc(var(--p)*42)}.a3 i{background-image:url(img/sign/derecha.png)}
-.a4{left:calc(var(--p)*-3);top:calc(var(--p)*132);--cx:calc(var(--p)*95);--cy:calc(var(--p)*40);--r:-12deg}.a4 i{background-image:url(img/sign/izquierda-abajo.png)}
+.arrow.a4{left:calc(var(--p)*39);top:calc(var(--p)*132);--cx:calc(var(--p)*70);--cy:calc(var(--p)*36.5);--r:-12deg;width:calc(var(--p)*144)}.a4 i{background-image:url(img/sign/izquierda-abajo-2.png)}.a4 span{width:calc(var(--p)*124);word-spacing:calc(var(--p)*-2)} /* a shorter board */
 .a5{left:calc(var(--p)*156);top:calc(var(--p)*174);--cx:calc(var(--p)*91);--cy:calc(var(--p)*40);--r:12deg}.a5 i{background-image:url(img/sign/derecha-abajo.png)}
 .stage.dusk .post,.stage.dusk .arrow i{filter:var(--dusk)}.stage.night .post,.stage.night .arrow i{filter:brightness(.5) saturate(.7)}
 .arrow:hover,.arrow:focus-visible{color:var(--brick)}
@@ -130,7 +131,7 @@ button{font:inherit;color:inherit}
 .tip{position:absolute;right:0;bottom:100%;margin-bottom:calc(var(--p)*32);width:max-content;max-width:240px;text-align:center;background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;padding:8px 10px;font:20px/1.05 var(--px);display:none}
 .tip.on{display:block}
 /* phones: no Patagonia, it would cover the house; Santiago moves up and the post is shorter */
-@media (max-width:700px),(max-height:500px){.a4{display:none}.a5{top:calc(var(--p)*132)}.sign{height:calc(var(--p)*216)}.post::after{height:calc(var(--p)*66)}}
+@media (max-width:700px),(max-height:500px){.arrow.a4{display:none}.a5{top:calc(var(--p)*132)}.sign{height:calc(var(--p)*216)}.post::after{height:calc(var(--p)*66)}}
 @media (max-height:600px){.tip{max-width:200px}}
 @media (max-height:600px) and (min-width:701px),(max-height:500px){.sign{--p:.66667px}} /* small scene: smaller sign, same 14px text */
 @media (max-height:500px){.sign{bottom:calc(var(--foot) + 12px)}.tip{max-width:176px;padding:4px 8px;font-size:16px}} /* phones on their side: no stamp, so the sign sits lower */
