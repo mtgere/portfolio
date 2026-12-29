@@ -77,6 +77,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .btn.primary{background:var(--accent);color:var(--ink)}
 .btn.ghost{border-color:var(--line-strong);color:var(--fg)}
 .btn.ghost:hover{border-color:var(--fg)}
+.btn:focus-visible{border-radius:999px}
 .btn.small{padding:10px 18px;font-size:15px}
 
 .nav{position:sticky}
@@ -109,6 +110,13 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 /* SECTIONS */
 section.block{padding-block:88px}
 .statement{font-size:clamp(28px,3.8vw,52px);font-weight:500;letter-spacing:-.025em;line-height:1.15;max-width:24ch;margin:18px 0 0}
+.me-photo{display:none}
+@media (min-width:900px){ /* phones skip it: the hero portrait is right above */
+  .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:56px;align-items:start}
+  .me-photo{display:block;margin:0}
+  .me-photo img{display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover;border-radius:24px}
+  .me-photo figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+}
 .pillars{font-size:clamp(22px,2.6vw,34px);font-weight:600;letter-spacing:-.02em;margin:14px 0 0}
 .pillars i{font-style:normal;color:var(--accent);padding:0 .35em}
 .brands{display:grid;gap:12px;margin-top:16px}
@@ -289,9 +297,15 @@ footer a{text-decoration:none}
 
   <section class="block" id="sobre-mi">
     <div class="wrap stack">
-      <div>
+      <div class="me">
+        <div>
         <p class="label">Sobre mí</p>
         <p class="statement">Empecé en publicidad en 2012 escribiéndole a David Droga. Desde entonces pasé por agencias, productoras y el Gobierno de la Ciudad, y cofundé mi propia consultora.</p>
+        </div>
+        <figure class="me-photo">
+          <img src="img/febrero.jpg" alt="Manuel Torres Gere sentado con una taza en un set que recrea una oficina" width="800" height="1123" loading="lazy">
+          <figcaption>Photoshoot Febrero, 2024</figcaption>
+        </figure>
       </div>
       <div>
         <p class="label muted">Qué hago</p>
