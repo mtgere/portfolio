@@ -59,7 +59,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .nav-actions{display:flex;align-items:center;gap:10px}
 .menu-btn{display:none;font:inherit;font-size:15px;font-weight:600;color:var(--fg);background:transparent;border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;cursor:pointer}
 .to-top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--ink);font-size:20px;font-weight:700;display:none;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-@media (max-width:860px){
+@media (max-width:1020px){ /* below this the links do not fit in one line */
   .menu-btn{display:inline-flex}
   .nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   .nav ul.open{display:flex}
@@ -67,6 +67,7 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
   .nav ul li:first-child a{border-top:0}
   .nav .wrap{position:relative}
 }
+@media (min-width:900px) and (max-width:1020px){.nav ul{padding-left:max(40px,env(safe-area-inset-left,0px));padding-right:max(40px,env(safe-area-inset-right,0px))}} /* same margin as .wrap */
 .to-top.show{display:flex}
 .to-top:hover{transform:translateY(-2px)}
 .to-top{transition:transform .15s ease}
