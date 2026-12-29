@@ -160,7 +160,7 @@ button{font:inherit;color:inherit}
       <button class="arrow a5" type="button" data-t="Donde nací. Siempre aterrizo en Plaza Ñuñoa, el barrio de mi mamá"><i></i><span>Santiago 99 km</span></button>
       <div class="tip" id="tip" role="status"></div>
     </div>
-    <button class="house" id="house" aria-label="Casa Labarca. Entrá a mis proyectos" aria-expanded="false" aria-controls="card"><span class="pin" aria-hidden="true">Casa Labarca<small>Entrá a mis proyectos ▼</small></span></button>
+    <button class="house" id="house" aria-label="Casa Labarca. Entra a mis proyectos" aria-expanded="false" aria-controls="card"><span class="pin" aria-hidden="true">Casa Labarca<small>Entra a mis proyectos ▼</small></span></button>
   </div>
 </div>
 </main>
@@ -235,7 +235,7 @@ button{font:inherit;color:inherit}
   </div>
   <div class="chip" id="clock" role="img" aria-label="Concón, Chile"><b>CONCÓN · <span id="hour">--:--</span></b>32,92° S; 71,53° O</div>
 </div>
-<div class="swipe" id="swipe" aria-hidden="true">‹ Deslizá para explorar ›</div>
+<div class="swipe" id="swipe" aria-hidden="true">‹ Desliza para explorar ›</div>
 
 <script>
 {
@@ -313,7 +313,7 @@ let swipeTimer;
 const hideSwipe=()=>{clearTimeout(swipeTimer);swipe.classList.remove('on');sessionStorage.setItem(swipeKey(),'1');};
 const showSwipe=()=>{clearTimeout(swipeTimer);swipe.classList.remove('on');if(!(mobile.matches||sideways.matches)||sessionStorage.getItem(swipeKey()))return;
  swipeTimer=setTimeout(()=>{if(isOpen()||$('radio').classList.contains('on'))return;const x=vp.scrollLeft,y=vp.scrollTop;
-  swipe.textContent=sideways.matches?(y>30?'▲ ':'')+'Deslizá para explorar'+(vp.scrollHeight-vp.clientHeight-y>30?' ▼':''):'‹ Deslizá para explorar ›';swipe.classList.add('on');
+  swipe.textContent=sideways.matches?(y>30?'▲ ':'')+'Desliza para explorar'+(vp.scrollHeight-vp.clientHeight-y>30?' ▼':''):'‹ Desliza para explorar ›';swipe.classList.add('on');
   const moved=()=>{if(!swipe.classList.contains('on'))vp.removeEventListener('scroll',moved);else if(Math.abs(vp.scrollLeft-x)>30||Math.abs(vp.scrollTop-y)>30){hideSwipe();vp.removeEventListener('scroll',moved);}};
   vp.addEventListener('scroll',moved,{passive:true});swipeTimer=setTimeout(hideSwipe,6000);},1200);};
 addEventListener('load',showSwipe);sideways.addEventListener('change',showSwipe);
